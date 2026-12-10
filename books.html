@@ -143,7 +143,10 @@
       .topbar{ margin-bottom:48px; }
       .page-label{ margin-bottom:50px; }
     }
-  </style>
+      .lang-switch{ display:inline-flex; gap:2px; }
+    .lang-switch .cv{ opacity:.45; text-decoration:none; }
+    .lang-switch .cv.is-active{ opacity:1; }
+</style>
 </head>
 <body>
   <main class="page">
@@ -152,8 +155,8 @@
       <!-- Top bar -->
       <header class="topbar">
         <a class="pill-home" href="index.html" aria-label="Вернуться на главную">← Домой</a>
-        <a class="cv" href="assets/CV_Utkina.pdf" target="_blank" rel="noopener">CV RU</a>
-        <a class="cv" href="assets/CV_Utkina_EN.pdf" target="_blank" rel="noopener">CV EN</a>
+        <a class="cv" data-cv href="assets/CV_Utkina.pdf" target="_blank" rel="noopener">CV</a>
+        <span class="lang-switch"><a href="#" class="cv" data-lang="ru">RU</a><a href="#" class="cv" data-lang="en">EN</a></span>
         <a class="pill-tg" href="https://t.me/anfisalink" target="_blank" rel="noopener">Написать в тг</a>
       </header>
 
@@ -210,5 +213,6 @@
 
     </div>
   </main>
+<script src="assets/i18n.js"></script>
 </body>
 </html>
