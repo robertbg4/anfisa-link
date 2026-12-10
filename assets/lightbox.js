@@ -55,18 +55,44 @@
     return (/\.avif($|\?)/.test(cur) ? img.getAttribute("data-full-avif") : img.getAttribute("data-full")) || cur;
   }
 
+  /* quality steps: the copy already on the page -> the largest compressed file -> the original PNG.
+     Each step is swapped in only after it has fully decoded (same box, no jump); closing or
+     moving to another picture cancels the pending downloads. */
+  var token = 0, pending = [];
+  function cancel() {
+    token++;
+    pending.forEach(function (im) { im.onload = im.onerror = null; im.src = ""; });
+    pending = [];
+  }
+  function upgrade(srcs, t) {
+    if (!srcs.length || t !== token) return;
+    var url = srcs.shift();
+    if (url === view.currentSrc || url === view.src) { upgrade(srcs, t); return; }
+    var im = new Image();
+    im.decoding = "async";
+    pending.push(im);
+    var done = function (ok) {
+      pending = pending.filter(function (x) { return x !== im; });
+      if (t !== token || !open) return;
+      if (ok) view.src = url;
+      upgrade(srcs, t);
+    };
+    im.onload = function () {
+      (im.decode ? im.decode() : Promise.resolve()).then(function () { done(true); }, function () { done(true); });
+    };
+    im.onerror = function () { done(false); };
+    im.src = url;
+  }
+
   function show(i) {
+    cancel();
     idx = (i + list.length) % list.length;
     var img = list[idx];
-    var want = fullSrc(img);
-    view.src = img.currentSrc || want; /* the copy on the page is already loaded: instant */
+    var abs = function (u) { return u ? new URL(u, location.href).href : ""; };
+    var full = abs(fullSrc(img)), orig = abs(img.getAttribute("data-orig") || img.getAttribute("src"));
+    view.src = img.currentSrc || full; /* the copy on the page is already loaded: instant */
     view.alt = img.alt || "";
-    if (want !== view.src) {
-      var hi = new Image();
-      hi.decoding = "async";
-      hi.onload = function () { if (open && list[idx] === img) view.src = want; };
-      hi.src = want;
-    }
+    upgrade([full, orig].filter(Boolean), token);
     cap.textContent = img.alt || "";
     count.textContent = list.length > 1 ? (idx + 1) + " / " + list.length : "";
     btnPrev.hidden = btnNext.hidden = list.length < 2;
@@ -112,6 +138,7 @@
   function close() {
     if (!open) return;
     open = false;
+    cancel();
     box.classList.remove("is-open");
     document.documentElement.classList.remove("lb-on");
     if (opener) opener.focus({ preventScroll: true });
