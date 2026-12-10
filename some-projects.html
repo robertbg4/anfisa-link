@@ -140,6 +140,9 @@
     .lang-switch .cv{ opacity:.45; text-decoration:none; }
     .lang-switch .cv.is-active{ opacity:1; }
 </style>
+  <style>html.m-cover::after{content:"";position:fixed;inset:0;z-index:1000;background:#C9F63F;pointer-events:none}</style>
+  <script>(function(){try{var t=+sessionStorage.getItem("m-wipe");sessionStorage.removeItem("m-wipe");if(t&&Date.now()-t<5000&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var r=document.documentElement;r.classList.add("m-cover");setTimeout(function(){r.classList.remove("m-cover")},4000)}}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/motion/motion.css?v=4">
 </head>
 <body>
   <main class="page">
@@ -193,5 +196,8 @@
     </div>
   </main>
 <script src="assets/i18n.js?v=3"></script>
+<script src="assets/motion/gsap.min.js?v=3.13.0"></script>
+<script src="assets/motion/ScrollTrigger.min.js?v=3.13.0"></script>
+<script src="assets/motion/motion.js?v=4"></script>
 </body>
 </html>

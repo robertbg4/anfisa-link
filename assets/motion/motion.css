@@ -1,0 +1,52 @@
+/* Variant B – "Play": bold, tactile motion.
+   Hidden/initial states come from JS only; no JS = the static site. */
+
+.m-wipe{position:fixed;inset:0;background:#C9F63F;z-index:999;pointer-events:none;transform:scaleY(0);transform-origin:50% 100%}
+.m-progress{position:fixed;left:0;top:0;height:4px;width:100%;background:#C9F63F;z-index:60;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+
+/* Hero letters */
+.m-ch{display:inline-block;will-change:transform}
+.m-on .name .line-1,.m-on .name .line-2{white-space:nowrap}
+
+/* Badges are physical stickers: grab, throw, they spring home */
+.m-on .badge{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:translate,rotate,scale}
+.m-on .badge.is-drag{cursor:grabbing}
+
+/* Photo: 3D tilt + glare clipped to the photo's own shape */
+.m-on .hero__photo{position:relative;will-change:transform}
+.m-glare{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;
+  -webkit-mask:url(../hero-photo.png) right bottom / contain no-repeat;
+          mask:url(../hero-photo.png) right bottom / contain no-repeat;
+  mix-blend-mode:soft-light;transition:opacity .4s ease;
+}
+.m-glare i{position:absolute;left:0;top:0;width:70%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.9) 0,rgba(255,255,255,0) 62%);will-change:transform}
+.m-on .hero:hover .m-glare{opacity:1}
+
+/* Pills: lime circle grows from the cursor's entry point */
+.cat{isolation:isolate}
+.cat::before{
+  content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);
+  width:260%;aspect-ratio:1;border-radius:50%;background:var(--lime);
+  transform:translate(-50%,-50%) scale(0);transition:transform .55s cubic-bezier(.2,.8,.2,1);
+}
+@media (hover:hover){ .cat:hover::before{transform:translate(-50%,-50%) scale(1)} }
+.m-on .cat,.m-on .pill-tg-lg{transition:box-shadow .25s ease}
+
+/* Horizontal gallery (desktop) */
+.m-hwrap{position:relative;overflow:hidden;margin:36px -60px;padding:0 60px}
+.m-htrack{display:flex;gap:30px;height:min(62vh,460px);width:max-content;will-change:transform}
+.m-htrack .card{height:100%;flex:none;aspect-ratio:auto !important}
+.m-htrack .card img{height:100%;width:auto;max-width:none}
+
+/* Phone screens that scroll themselves (UI/UX) */
+.m-phones{align-items:start}
+.m-phones .card{height:min(78vh,720px);box-shadow:0 30px 60px rgba(15,16,35,.12)}
+
+@media (prefers-reduced-motion: reduce){
+  .cat::before{transition:none}
+}
+
+/* QA: motion must never widen the page */
+html.m-on, html.m-on body{overflow-x:clip}
