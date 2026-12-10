@@ -65,10 +65,12 @@
     try { sessionStorage.setItem("m-wipe", String(Date.now())); } catch (_) {}
     var cur = gsap.getProperty(wipe, "scaleY");
     gsap.killTweensOf(wipe);
-    if (cur > 0.001) gsap.to(wipe, { scaleY: 1, duration: 0.4, ease: "expo.in", onComplete: go });
-    else gsap.fromTo(wipe, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.55, ease: "expo.in", onComplete: go });
+    /* navigate only after a fully covered frame is on screen: the browser holds that frame until the next page paints */
+    var covered = function () { requestAnimationFrame(function () { requestAnimationFrame(go); }); };
+    if (cur > 0.001) gsap.to(wipe, { scaleY: 1, duration: 0.4, ease: "power3.in", onComplete: covered });
+    else gsap.fromTo(wipe, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.55, ease: "power3.in", onComplete: covered });
     function go() { if (!go.done) { go.done = 1; location.href = url.href; } }
-    setTimeout(go, 800);
+    setTimeout(function () { if (!go.done) { gsap.set(wipe, { scaleY: 1 }); go(); } }, 900);
   });
 
   /* magnetic helper: element leans toward the cursor while hovered */
