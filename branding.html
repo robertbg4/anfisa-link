@@ -220,7 +220,12 @@
       .topbar{ margin-bottom:48px; }
       .page-label{ margin-bottom:50px; }
     }
-      .lang-switch{ display:inline-flex; gap:2px; }
+      .topbar .pill-home, .topbar .pill-tg, .topbar .cv{ white-space:nowrap; }
+    @media (max-width: 480px){
+      .topbar{ gap:8px; }
+      .topbar .pill-home, .topbar .pill-tg{ padding-left:12px; padding-right:12px; }
+    }
+    .lang-switch{ display:inline-flex; gap:2px; }
     .lang-switch .cv{ opacity:.45; text-decoration:none; }
     .lang-switch .cv.is-active{ opacity:1; }
 </style>

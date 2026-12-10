@@ -3,7 +3,7 @@
    side (whitespace-normalised) and set to the chosen language. */
 (function () {
   var PAIRS = [
-    ["Написать в тг", "Message on Telegram"],
+    ["Написать в тг", "Telegram"],
     ["Арт-дирекшн", "Art Direction"],
     ["Графический дизайн", "Graphic Design"],
     ["10+ лет", "10+ Years"],
