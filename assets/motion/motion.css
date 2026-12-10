@@ -16,8 +16,8 @@
 .m-on .hero__photo{position:relative;will-change:transform}
 .m-glare{
   position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;
-  -webkit-mask:url(../hero-photo.png) right bottom / contain no-repeat;
-          mask:url(../hero-photo.png) right bottom / contain no-repeat;
+  -webkit-mask:url(../opt/hero-photo-480.webp) right bottom / contain no-repeat;
+          mask:url(../opt/hero-photo-480.webp) right bottom / contain no-repeat;
   mix-blend-mode:soft-light;transition:opacity .4s ease;
 }
 .m-glare i{position:absolute;left:0;top:0;width:70%;aspect-ratio:1;border-radius:50%;

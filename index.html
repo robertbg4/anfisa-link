@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anfisa Utkina — Art Director Portfolio</title>
+  <title>Anfisa Utkina – Art Director Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -96,7 +96,7 @@
       padding:6px 12px; border-radius:999px;
     }
 
-    /* ===== Screen 1 — Hero ===== */
+    /* ===== Screen 1 – Hero ===== */
     .hero{
       position:relative;
       z-index:1;
@@ -107,7 +107,7 @@
       padding:0;
       display:grid;
       /* правая колонка: естественная ширина фото (= 100vh * 0.667),
-         но не больше 48vw — иначе на низких широких экранах
+         но не больше 48vw – иначе на низких широких экранах
          фото съело бы место текста */
       grid-template-columns: minmax(0, 1fr) min(calc(100vh * 0.667), 48vw);
       align-items:center;
@@ -134,7 +134,7 @@
     .name .line-1,
     .name .line-2{ display:block; position:relative; }
 
-    /* lime badges — anchored relative to the name block */
+    /* lime badges – anchored relative to the name block */
     .badge{
       position:absolute;
       display:inline-flex; align-items:center; justify-content:center;
@@ -195,7 +195,7 @@
       filter: drop-shadow(0 20px 50px rgba(0,0,0,.35));
     }
 
-    /* ===== Screen 2 — Categories ===== */
+    /* ===== Screen 2 – Categories ===== */
     .cats-screen{
       display:flex;
       flex-direction:column;
@@ -289,7 +289,7 @@
       /* На мобиле snap-scroll отключён, поэтому min-height: 100vh
          только создаёт лишнюю пустоту между секциями. */
       .screen{ height: auto; min-height: auto; }
-      .scroll-hint{ display: none; } /* прятался внизу .screen — без 100vh наезжал бы на контент */
+      .scroll-hint{ display: none; } /* прятался внизу .screen – без 100vh наезжал бы на контент */
       .hero{
         grid-template-columns: 1fr;
         padding: 110px 24px 40px;  /* больше top, чтобы композиция «отлеплялась» от фиксированной шапки */
@@ -319,15 +319,16 @@
     .lang-switch .cv{ opacity:.45; text-decoration:none; }
     .lang-switch .cv.is-active{ opacity:1; }
 </style>
-  <style>html.m-cover::after{content:"";position:fixed;inset:0;z-index:1000;background:#C9F63F;pointer-events:none}</style>
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/opt/hero-photo-480.avif 480w, assets/opt/hero-photo-706.avif 706w" imagesizes="(max-width: 760px) 220px, 600px" fetchpriority="high">
+  <style>picture{display:contents}picture>img{height:auto}html.m-cover::after{content:"";position:fixed;inset:0;z-index:1000;background:#C9F63F;pointer-events:none}</style>
   <script>(function(){try{var t=+sessionStorage.getItem("m-wipe");sessionStorage.removeItem("m-wipe");if(t&&Date.now()-t<5000&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var r=document.documentElement;r.classList.add("m-cover");setTimeout(function(){r.classList.remove("m-cover")},4000)}}catch(e){}})();</script>
-  <link rel="stylesheet" href="assets/motion/motion.css?v=4">
+  <link rel="stylesheet" href="assets/motion/motion.css?v=5">
 </head>
 <body>
 
-  <!-- ===== Screen 1 — Hero ===== -->
+  <!-- ===== Screen 1 – Hero ===== -->
   <section class="screen" id="screen-1">
-    <div class="glow glow--hero"><img src="assets/blob-blue.png" alt=""></div>
+    <div class="glow glow--hero"><picture><source type="image/avif" srcset="assets/opt/blob-blue-400.avif 400w, assets/opt/blob-blue-800.avif 800w" sizes="100vw"><source type="image/webp" srcset="assets/opt/blob-blue-400.webp 400w, assets/opt/blob-blue-800.webp 800w" sizes="100vw"><img src="assets/blob-blue.png" alt="" width="1593" height="1414" decoding="async" data-full="assets/opt/blob-blue-800.webp" data-full-avif="assets/opt/blob-blue-800.avif"></picture></div>
     <header class="topbar">
       <a class="cv" data-cv href="assets/CV_Utkina.pdf" target="_blank" rel="noopener">CV</a>
         <span class="lang-switch"><a href="#" class="cv" data-lang="ru">RU</a><a href="#" class="cv" data-lang="en">EN</a></span>
@@ -346,7 +347,7 @@
       </div>
       <div class="hero__right">
         <div class="hero__photo">
-          <img src="assets/hero-photo.png" alt="Anfisa Utkina">
+          <picture><source type="image/avif" srcset="assets/opt/hero-photo-480.avif 480w, assets/opt/hero-photo-706.avif 706w" sizes="(max-width: 760px) 220px, 600px"><source type="image/webp" srcset="assets/opt/hero-photo-480.webp 480w, assets/opt/hero-photo-706.webp 706w" sizes="(max-width: 760px) 220px, 600px"><img src="assets/hero-photo.png" alt="Anfisa Utkina" width="706" height="1059" decoding="async" fetchpriority="high" data-full="assets/opt/hero-photo-706.webp" data-full-avif="assets/opt/hero-photo-706.avif"></picture>
         </div>
       </div>
     </div>
@@ -354,9 +355,9 @@
     <div class="scroll-hint">Scroll ↓</div>
   </section>
 
-  <!-- ===== Screen 2 — Categories ===== -->
+  <!-- ===== Screen 2 – Categories ===== -->
   <section class="screen cats-screen" id="screen-2">
-    <div class="glow glow--cats"><img src="assets/blob-blue-2.png" alt=""></div>
+    <div class="glow glow--cats"><picture><source type="image/avif" srcset="assets/opt/blob-blue-2-400.avif 400w, assets/opt/blob-blue-2-800.avif 800w" sizes="100vw"><source type="image/webp" srcset="assets/opt/blob-blue-2-400.webp 400w, assets/opt/blob-blue-2-800.webp 800w" sizes="100vw"><img src="assets/blob-blue-2.png" alt="" width="1920" height="1877" decoding="async" loading="lazy" data-full="assets/opt/blob-blue-2-800.webp" data-full-avif="assets/opt/blob-blue-2-800.avif"></picture></div>
     <nav class="cats" aria-label="Категории работ">
       <div class="cats__row">
         <a class="cat" href="branding.html">Branding</a>
@@ -374,7 +375,7 @@
     </div>
   </section>
 
-<script src="assets/i18n.js?v=3"></script>
+<script src="assets/i18n.js?v=4"></script>
 <script src="assets/motion/gsap.min.js?v=3.13.0"></script>
 <script src="assets/motion/ScrollTrigger.min.js?v=3.13.0"></script>
 <script src="assets/motion/motion.js?v=5"></script>

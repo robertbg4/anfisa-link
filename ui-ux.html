@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UI / UX — Anfisa Utkina</title>
+  <title>UI / UX – Anfisa Utkina</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -130,7 +130,7 @@
     }
     /* Keep top alignment in 2-col rows. align-items: start ставит карточки по
        верхнему краю своего ряда, а align-self: start на .card перекрывает
-       любой stretch — натуральные размеры картинок сохраняются (вместе с
+       любой stretch – натуральные размеры картинок сохраняются (вместе с
        мягкими тенями/градиентами по краям), верхние границы выровнены. */
     .grid{ align-items: start; }
     .grid:has(img[src*="jj-desk"]) .card{ align-self: start; }
@@ -170,7 +170,7 @@
       margin-right:6px;
     }
 
-    /* Quote block — large bold centered */
+    /* Quote block – large bold centered */
     .quote{
       text-align:center;
       margin: 90px auto;
@@ -210,11 +210,11 @@
       .container{ padding: 24px 20px 60px; }
       .meta{ grid-template-columns:1fr; gap:24px; margin-bottom:32px; }
       .grid-3, .grid-2{ grid-template-columns:1fr; }
-      .grid{ margin: 24px 0; }            /* было 50 — вертикальный воздух меньше */
+      .grid{ margin: 24px 0; }            /* было 50 – вертикальный воздух меньше */
       .case-heading{ margin-bottom:24px; }
       .block{ margin: 28px 0; }            /* было 50 */
       .quote{ margin: 36px auto; }         /* было 60 */
-      .section-divider{ margin: 40px 0 24px; } /* было 80/50 — большой пробел между кейсами */
+      .section-divider{ margin: 40px 0 24px; } /* было 80/50 – большой пробел между кейсами */
       .topbar{ margin-bottom:48px; }
       .page-label{ margin-bottom:40px; }
     }
@@ -227,9 +227,10 @@
     .lang-switch .cv{ opacity:.45; text-decoration:none; }
     .lang-switch .cv.is-active{ opacity:1; }
 </style>
-  <style>html.m-cover::after{content:"";position:fixed;inset:0;z-index:1000;background:#C9F63F;pointer-events:none}</style>
+  <style>picture{display:contents}picture>img{height:auto}html.m-cover::after{content:"";position:fixed;inset:0;z-index:1000;background:#C9F63F;pointer-events:none}</style>
   <script>(function(){try{var t=+sessionStorage.getItem("m-wipe");sessionStorage.removeItem("m-wipe");if(t&&Date.now()-t<5000&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var r=document.documentElement;r.classList.add("m-cover");setTimeout(function(){r.classList.remove("m-cover")},4000)}}catch(e){}})();</script>
-  <link rel="stylesheet" href="assets/motion/motion.css?v=4">
+  <link rel="stylesheet" href="assets/motion/motion.css?v=5">
+  <link rel="stylesheet" href="assets/lightbox.css?v=1">
 </head>
 <body>
   <main class="page">
@@ -246,7 +247,7 @@
       <!-- UI/UX label -->
       <div class="page-label">UI/UX</div>
 
-      <!-- ============ CASE 1 — Joki Joya ============ -->
+      <!-- ============ CASE 1 – Joki Joya ============ -->
       <h1 class="case-heading">Детская онлайн-школа Joki Joya</h1>
 
       <section class="meta">
@@ -265,9 +266,9 @@
 
       <!-- 3-up: top of mobile landings (Joki Joya 1-4 / Champions / Preschool) -->
       <div class="grid grid-3">
-        <div class="card"><img src="assets/uiux/jj-mob-1.png" alt="Joki Joya — онлайн-школа для детей 1-4 класса"></div>
-        <div class="card"><img src="assets/uiux/jj-mob-2.png" alt="Онлайн-школа для чемпионов!"></div>
-        <div class="card"><img src="assets/uiux/jj-mob-3.png" alt="Дошкольная подготовка для детей 4-7 лет"></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/jj-mob-1-480.avif 480w, assets/opt/uiux/jj-mob-1-487.avif 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/jj-mob-1-480.webp 480w, assets/opt/uiux/jj-mob-1-487.webp 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/jj-mob-1.png" alt="Joki Joya – онлайн-школа для детей 1-4 класса" width="487" height="1117" decoding="async" fetchpriority="high" data-full="assets/opt/uiux/jj-mob-1-487.webp" data-full-avif="assets/opt/uiux/jj-mob-1-487.avif"></picture></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/jj-mob-2-480.avif 480w, assets/opt/uiux/jj-mob-2-487.avif 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/jj-mob-2-480.webp 480w, assets/opt/uiux/jj-mob-2-487.webp 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/jj-mob-2.png" alt="Онлайн-школа для чемпионов!" width="487" height="1117" decoding="async" fetchpriority="high" data-full="assets/opt/uiux/jj-mob-2-487.webp" data-full-avif="assets/opt/uiux/jj-mob-2-487.avif"></picture></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/jj-mob-3-480.avif 480w, assets/opt/uiux/jj-mob-3-487.avif 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/jj-mob-3-480.webp 480w, assets/opt/uiux/jj-mob-3-487.webp 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/jj-mob-3.png" alt="Дошкольная подготовка для детей 4-7 лет" width="487" height="1117" decoding="async" fetchpriority="high" data-full="assets/opt/uiux/jj-mob-3-487.webp" data-full-avif="assets/opt/uiux/jj-mob-3-487.avif"></picture></div>
       </div>
 
       <!-- Problem block -->
@@ -276,16 +277,16 @@
         <p>
           Интерфейс сайта отпугивал потенциальных клиентов. Он был успешен среди
           узкого круга пользователей, уже знакомых со школой, но масштабировать
-          такой продукт — сложно.
+          такой продукт – сложно.
         </p>
       </section>
 
       <!-- 2x2 of wide desktop screenshots -->
       <div class="grid grid-2">
-        <div class="card"><img src="assets/uiux/jj-desk-2.png" alt="Joki Joya — репетиторство для детей 4-12 лет"></div>
-        <div class="card"><img src="assets/uiux/jj-desk-1.png" alt="Почему родители выбирают Joki Joya"></div>
-        <div class="card"><img src="assets/uiux/jj-desk-4.png" alt="Репетиторы Joki Joya"></div>
-        <div class="card"><img src="assets/uiux/jj-desk-3.png" alt="Онлайн-школа / Репетиторство / Дошкольная подготовка"></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/jj-desk-2-480.avif 480w, assets/opt/uiux/jj-desk-2-654.avif 654w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/jj-desk-2-480.webp 480w, assets/opt/uiux/jj-desk-2-654.webp 654w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/jj-desk-2.png" alt="Joki Joya – репетиторство для детей 4-12 лет" width="654" height="489" decoding="async" loading="lazy" data-full="assets/opt/uiux/jj-desk-2-654.webp" data-full-avif="assets/opt/uiux/jj-desk-2-654.avif"></picture></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/jj-desk-1-480.avif 480w, assets/opt/uiux/jj-desk-1-740.avif 740w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/jj-desk-1-480.webp 480w, assets/opt/uiux/jj-desk-1-740.webp 740w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/jj-desk-1.png" alt="Почему родители выбирают Joki Joya" width="740" height="488" decoding="async" loading="lazy" data-full="assets/opt/uiux/jj-desk-1-740.webp" data-full-avif="assets/opt/uiux/jj-desk-1-740.avif"></picture></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/jj-desk-4-480.avif 480w, assets/opt/uiux/jj-desk-4-730.avif 730w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/jj-desk-4-480.webp 480w, assets/opt/uiux/jj-desk-4-730.webp 730w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/jj-desk-4.png" alt="Репетиторы Joki Joya" width="730" height="483" decoding="async" loading="lazy" data-full="assets/opt/uiux/jj-desk-4-730.webp" data-full-avif="assets/opt/uiux/jj-desk-4-730.avif"></picture></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/jj-desk-3-480.avif 480w, assets/opt/uiux/jj-desk-3-814.avif 814w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/jj-desk-3-480.webp 480w, assets/opt/uiux/jj-desk-3-814.webp 814w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/jj-desk-3.png" alt="Онлайн-школа / Репетиторство / Дошкольная подготовка" width="814" height="478" decoding="async" loading="lazy" data-full="assets/opt/uiux/jj-desk-3-814.webp" data-full-avif="assets/opt/uiux/jj-desk-3-814.avif"></picture></div>
       </div>
 
       <!-- Quote -->
@@ -299,9 +300,9 @@
 
       <!-- 3-up: continuations of mobile landings -->
       <div class="grid grid-3">
-        <div class="card"><img src="assets/uiux/jj-mob-4.png" alt="Joki Joya — обучение"></div>
-        <div class="card"><img src="assets/uiux/jj-mob-5.png" alt="Онлайн-школа методики"></div>
-        <div class="card"><img src="assets/uiux/jj-mob-6.png" alt="Дошкольная подготовка программа"></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/jj-mob-4-480.avif 480w, assets/opt/uiux/jj-mob-4-487.avif 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/jj-mob-4-480.webp 480w, assets/opt/uiux/jj-mob-4-487.webp 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/jj-mob-4.png" alt="Joki Joya – обучение" width="487" height="1303" decoding="async" loading="lazy" data-full="assets/opt/uiux/jj-mob-4-487.webp" data-full-avif="assets/opt/uiux/jj-mob-4-487.avif"></picture></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/jj-mob-5-480.avif 480w, assets/opt/uiux/jj-mob-5-487.avif 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/jj-mob-5-480.webp 480w, assets/opt/uiux/jj-mob-5-487.webp 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/jj-mob-5.png" alt="Онлайн-школа методики" width="487" height="1119" decoding="async" loading="lazy" data-full="assets/opt/uiux/jj-mob-5-487.webp" data-full-avif="assets/opt/uiux/jj-mob-5-487.avif"></picture></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/jj-mob-6-480.avif 480w, assets/opt/uiux/jj-mob-6-487.avif 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/jj-mob-6-480.webp 480w, assets/opt/uiux/jj-mob-6-487.webp 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/jj-mob-6.png" alt="Дошкольная подготовка программа" width="487" height="1186" decoding="async" loading="lazy" data-full="assets/opt/uiux/jj-mob-6-487.webp" data-full-avif="assets/opt/uiux/jj-mob-6-487.avif"></picture></div>
       </div>
 
       <!-- Multi-products block -->
@@ -315,8 +316,8 @@
 
       <!-- 2-up: pricing + english course -->
       <div class="grid grid-2">
-        <div class="card"><img src="assets/uiux/jj-pricing.png" alt="Стоимость участия / Записаться на бесплатный урок"></div>
-        <div class="card"><img src="assets/uiux/jj-english.png" alt="Магия английского: 50 новых слов за 60 минут"></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/jj-pricing-480.avif 480w, assets/opt/uiux/jj-pricing-698.avif 698w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/jj-pricing-480.webp 480w, assets/opt/uiux/jj-pricing-698.webp 698w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/jj-pricing.png" alt="Стоимость участия / Записаться на бесплатный урок" width="698" height="1986" decoding="async" loading="lazy" data-full="assets/opt/uiux/jj-pricing-698.webp" data-full-avif="assets/opt/uiux/jj-pricing-698.avif"></picture></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/jj-english-480.avif 480w, assets/opt/uiux/jj-english-698.avif 698w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/jj-english-480.webp 480w, assets/opt/uiux/jj-english-698.webp 698w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/jj-english.png" alt="Магия английского: 50 новых слов за 60 минут" width="698" height="1986" decoding="async" loading="lazy" data-full="assets/opt/uiux/jj-english-698.webp" data-full-avif="assets/opt/uiux/jj-english-698.avif"></picture></div>
       </div>
 
       <!-- Итоги -->
@@ -331,12 +332,12 @@
 
       <!-- 3-up: promo landings -->
       <div class="grid grid-3">
-        <div class="card"><img src="assets/uiux/jj-promo-bf.png" alt="Чёрная пятница — Joki Joya"></div>
-        <div class="card"><img src="assets/uiux/jj-promo-ny.png" alt="Новогодние предложения"></div>
-        <div class="card"><img src="assets/uiux/jj-promo-gift.png" alt="Подарки для самых любимых — курсы Joki Joya"></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/jj-promo-bf-480.avif 480w, assets/opt/uiux/jj-promo-bf-487.avif 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/jj-promo-bf-480.webp 480w, assets/opt/uiux/jj-promo-bf-487.webp 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/jj-promo-bf.png" alt="Чёрная пятница – Joki Joya" width="487" height="2300" decoding="async" loading="lazy" data-full="assets/opt/uiux/jj-promo-bf-487.webp" data-full-avif="assets/opt/uiux/jj-promo-bf-487.avif"></picture></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/jj-promo-ny-480.avif 480w, assets/opt/uiux/jj-promo-ny-487.avif 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/jj-promo-ny-480.webp 480w, assets/opt/uiux/jj-promo-ny-487.webp 487w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/jj-promo-ny.png" alt="Новогодние предложения" width="487" height="2300" decoding="async" loading="lazy" data-full="assets/opt/uiux/jj-promo-ny-487.webp" data-full-avif="assets/opt/uiux/jj-promo-ny-487.avif"></picture></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/jj-promo-gift-480.avif 480w, assets/opt/uiux/jj-promo-gift-488.avif 488w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/jj-promo-gift-480.webp 480w, assets/opt/uiux/jj-promo-gift-488.webp 488w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/jj-promo-gift.png" alt="Подарки для самых любимых – курсы Joki Joya" width="488" height="2300" decoding="async" loading="lazy" data-full="assets/opt/uiux/jj-promo-gift-488.webp" data-full-avif="assets/opt/uiux/jj-promo-gift-488.avif"></picture></div>
       </div>
 
-      <!-- ============ CASE 2 — Yappy ============ -->
+      <!-- ============ CASE 2 – Yappy ============ -->
       <hr class="section-divider">
 
       <h1 class="case-heading">Приложение вертикальных видео Yappy</h1>
@@ -357,9 +358,9 @@
 
       <!-- 3-up: Yappy mobile screens -->
       <div class="grid grid-3">
-        <div class="card"><img src="assets/uiux/yappy-1.png" alt="Всё творится в Yappy"></div>
-        <div class="card"><img src="assets/uiux/yappy-2.png" alt="Сообщество авторов Yappy"></div>
-        <div class="card"><img src="assets/uiux/yappy-3.png" alt="Кастинги в проекты Yappy"></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/yappy-1-439.avif 439w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/yappy-1-439.webp 439w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/yappy-1.png" alt="Всё творится в Yappy" width="439" height="2606" decoding="async" loading="lazy" data-full="assets/opt/uiux/yappy-1-439.webp" data-full-avif="assets/opt/uiux/yappy-1-439.avif" style="background-color:#2b3c39" onload="this.style.backgroundColor=''"></picture></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/yappy-2-412.avif 412w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/yappy-2-412.webp 412w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/yappy-2.png" alt="Сообщество авторов Yappy" width="412" height="1383" decoding="async" loading="lazy" data-full="assets/opt/uiux/yappy-2-412.webp" data-full-avif="assets/opt/uiux/yappy-2-412.avif" style="background-color:#354540" onload="this.style.backgroundColor=''"></picture></div>
+        <div class="card"><picture><source type="image/avif" srcset="assets/opt/uiux/yappy-3-412.avif 412w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><source type="image/webp" srcset="assets/opt/uiux/yappy-3-412.webp 412w" sizes="(max-width: 760px) calc(100vw - 40px), 660px"><img src="assets/uiux/yappy-3.png" alt="Кастинги в проекты Yappy" width="412" height="1102" decoding="async" loading="lazy" data-full="assets/opt/uiux/yappy-3-412.webp" data-full-avif="assets/opt/uiux/yappy-3-412.avif" style="background-color:#333f3a" onload="this.style.backgroundColor=''"></picture></div>
       </div>
 
       <!-- Footer CTA -->
@@ -369,9 +370,10 @@
 
     </div>
   </main>
-<script src="assets/i18n.js?v=3"></script>
+<script src="assets/i18n.js?v=4"></script>
 <script src="assets/motion/gsap.min.js?v=3.13.0"></script>
 <script src="assets/motion/ScrollTrigger.min.js?v=3.13.0"></script>
 <script src="assets/motion/motion.js?v=5"></script>
+<script src="assets/lightbox.js?v=1"></script>
 </body>
 </html>
