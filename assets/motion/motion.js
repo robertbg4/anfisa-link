@@ -110,7 +110,8 @@
     var tl = gsap.timeline({ paused: true });
     onReveal(function () { tl.play(); });
     tl.from(chars, { yPercent: -130, rotation: function () { return gsap.utils.random(-25, 25); }, opacity: 0, duration: 1.1, ease: "back.out(2.2)", stagger: { each: 0.035, from: "random" } }, 0.2)
-      .from(photo, { rotationY: -28, x: 120, opacity: 0, transformPerspective: 1000, duration: 1.4, ease: "expo.out" }, 0.1)
+      /* uniform entrance only: no 3D swing, so the photo never looks stretched */
+      .from(photo, { y: 40, scale: 0.94, opacity: 0, transformOrigin: "50% 100%", duration: 1.2, ease: "expo.out" }, 0.1)
       .from(".topbar", { opacity: 0, y: -12, duration: 0.8 }, 0.9);
 
     /* letters rise toward the cursor */
@@ -131,6 +132,7 @@
     }
 
     /* badges: spring physics, magnetic, draggable */
+    badges.forEach(function (el) { el.style.scale = "0"; }); /* hidden until they pop in */
     var B = badges.map(function (el, i) {
       return { el: el, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, r: 0, s: 0, drag: false, ox: 0, oy: 0, lx: 0, ly: 0 };
     });
@@ -155,6 +157,7 @@
       b.el.addEventListener("pointerup", up);
       b.el.addEventListener("pointercancel", up);
     });
+    root.classList.remove("m-pre"); /* start states are set by now, in this same task: no flash before the intro */
     var mx = -9999, my = -9999;
     if (fine) {
       window.addEventListener("mousemove", function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
